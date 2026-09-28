@@ -27,10 +27,8 @@ Proyecto hecho con HTML, CSS Y JavaScript
 ## Uso de IA
 
 Durante el desarrollo he utilizado ChatGPT para resolver dudas y errores en algunas partes del proyecto. 
-La IA me ha ayudado principalmente a corregir errores de sintaxis, entender el funcionamiento del modo oscuro, 
-`classList`, y algunos estilos CSS.
-He ido probando los cambios en el navegador después de modificar los archivos y he ido corrigiendo los problemas que aparecían
-o algunos detalles, como el botón para volver a jugar y el botón de inicio.
+La IA me ha ayudado principalmente a corregir errores de sintaxis, entender el funcionamiento del modo oscuro, `classList`, y algunos estilos CSS.
+He ido probando los cambios en el navegador después de modificar los archivos y he ido corrigiendo los problemas que aparecían o algunos detalles, como el botón para volver a jugar y el botón de inicio.
 
 Prompts:
 - ¿Cómo puedo cambiar la forma del cursor?

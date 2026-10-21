@@ -1,122 +1,108 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { PREGUNTAS } from "./preguntas";
+import { Quiz } from "./Quiz";
+import { Resultado } from "./Resultado";
+import "./style.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  // Pregunta que estamos mostrando
+  const [indice, setIndice] = useState(0);
+
+  // Número de respuestas correctas
+  const [puntos, setPuntos] = useState(0);
+
+  // Respuesta que ha seleccionado el usuario
+  const [seleccion, setSeleccion] = useState(null);
+
+
+  // Función que se ejecuta cuando elegimos una respuesta
+  function responder(indiceRespuesta) {
+
+    // Guardamos la respuesta seleccionada
+    setSeleccion(indiceRespuesta);
+
+    // Comprobamos si es correcta
+    if (indiceRespuesta === PREGUNTAS[indice].correcta) {
+      setPuntos(puntos + 1);
+    }
+
+    // Esperamos 0,8 segundos para ver el color
+    // antes de pasar a la siguiente pregunta
+    setTimeout(() => {
+
+      setIndice(indice + 1);
+
+      // Borramos la selección para la siguiente pregunta
+      setSeleccion(null);
+
+    }, 800);
+  }
+
+
+  // Reiniciar el trivial
+  function reiniciar() {
+
+    setIndice(0);
+    setPuntos(0);
+    setSeleccion(null);
+
+  }
+
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+
+    <main>
+
+      <h1>✨ Trivial de la Academia 🧙‍♀️</h1>
+
+      <p className="subtitulo">
+        🔮 Demuestra tus conocimientos 🔮
+      </p>
+
+
+      {indice < PREGUNTAS.length ? (
+
+        <>
+
+          <p className="progreso">
+            Pregunta {indice + 1} de {PREGUNTAS.length}
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+          <div className="barra">
+            <div
+                className="barra-progreso"
+                style={{
+                width: `${((indice + 1) / PREGUNTAS.length) * 100}%`
+                }}
+            ></div>
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <p className="puntuacion">
+            ⭐ Puntos: {puntos}
+          </p>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <Quiz
+            pregunta={PREGUNTAS[indice]}
+            responder={responder}
+            seleccion={seleccion}
+          />
+
+        </>
+
+      ) : (
+
+        <Resultado
+          puntos={puntos}
+          total={PREGUNTAS.length}
+          reiniciar={reiniciar}
+        />
+
+      )}
+
+    </main>
+
+  );
 }
 
-export default App
+export default App;

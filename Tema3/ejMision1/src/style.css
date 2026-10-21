@@ -1,0 +1,370 @@
+/* =========================
+   ESTILO GENERAL
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  color: #f8e8c4;
+
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 20% 20%, #6b3fa0 0, transparent 25%),
+    radial-gradient(circle at 80% 30%, #3c1f58 0, transparent 25%),
+    linear-gradient(135deg, #120d1b, #251333, #0d0713);
+
+  background-attachment: fixed;
+}
+
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+main {
+  width: 90%;
+  max-width: 750px;
+
+  margin: 50px auto;
+
+  padding: 35px;
+
+  background-color: rgba(24, 14, 33, 0.92);
+
+  border: 3px solid #d6ae57;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 20px rgba(214, 174, 87, 0.35),
+    0 0 50px rgba(109, 63, 160, 0.25);
+}
+
+
+/* =========================
+   TÍTULO
+========================= */
+
+h1 {
+  margin-top: 0;
+
+  font-size: 45px;
+
+  color: #ffd978;
+
+  text-shadow:
+    2px 2px 0 #6e4318,
+    0 0 12px #d6ae57;
+
+  animation: magia 2s infinite alternate;
+}
+
+
+/* Animación mágica del título */
+
+@keyframes magia {
+
+  from {
+    transform: scale(1);
+    text-shadow:
+      2px 2px 0 #6e4318,
+      0 0 8px #d6ae57;
+  }
+
+  to {
+    transform: scale(1.03);
+    text-shadow:
+      2px 2px 0 #6e4318,
+      0 0 18px #ffd978;
+  }
+}
+
+
+/* =========================
+   SUBTÍTULO
+========================= */
+
+.subtitulo {
+  color: #d9c1ef;
+
+  font-style: italic;
+
+  font-size: 18px;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   PROGRESO Y PUNTOS
+========================= */
+
+.progreso,
+.puntuacion {
+  display: inline-block;
+
+  margin: 8px;
+
+  padding: 8px 15px;
+
+  background-color: #34203f;
+
+  border: 1px solid #d6ae57;
+
+  border-radius: 20px;
+
+  color: #ffe6a7;
+
+  font-weight: bold;
+}
+
+
+/* =========================
+   SECCIÓN DEL QUIZ
+========================= */
+
+section {
+  margin-top: 25px;
+
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f6e7bd,
+      #e9cf91
+    );
+
+  color: #3b2517;
+
+  border: 4px double #9a6828;
+
+  border-radius: 20px;
+
+  box-shadow:
+    inset 0 0 15px rgba(92, 57, 24, 0.25),
+    0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================
+   PREGUNTA
+========================= */
+
+section h2 {
+  margin-top: 0;
+
+  font-size: 26px;
+
+  color: #4d2716;
+
+  text-shadow: 1px 1px #e0bc72;
+}
+
+
+/* =========================
+   BOTONES DE RESPUESTAS
+========================= */
+
+section div {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+
+button {
+  padding: 14px 18px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  color: #f9e9c7;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4d265f,
+      #25122e
+    );
+
+  border: 2px solid #d6ae57;
+
+  border-radius: 15px;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+
+  box-shadow: 0 4px 0 #150b1b;
+}
+
+
+/* Al pasar el ratón */
+
+button:hover:not(:disabled) {
+
+  transform: translateY(-4px) scale(1.03);
+
+  background:
+    linear-gradient(
+      135deg,
+      #704084,
+      #3b1948
+    );
+
+  box-shadow:
+    0 7px 0 #150b1b,
+    0 0 12px rgba(214, 174, 87, 0.6);
+}
+
+
+/* Al pulsar */
+
+button:active:not(:disabled) {
+
+  transform: translateY(2px);
+
+  box-shadow: 0 2px 0 #150b1b;
+}
+
+
+/* Cuando ya hemos elegido una respuesta */
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   RESPUESTA CORRECTA
+========================= */
+
+button.correcta {
+
+  background: #276749;
+
+  border-color: #9ae6b4;
+
+  color: white;
+
+  box-shadow:
+    0 0 15px #68d391;
+
+  opacity: 1;
+}
+
+
+/* =========================
+   RESPUESTA INCORRECTA
+========================= */
+
+button.incorrecta {
+
+  background: #9b2c2c;
+
+  border-color: #feb2b2;
+
+  color: white;
+
+  box-shadow:
+    0 0 15px #fc8181;
+
+  opacity: 1;
+}
+
+
+/* =========================
+   RESULTADO FINAL
+========================= */
+
+section p {
+  font-size: 20px;
+}
+
+
+/* Botón jugar otra vez */
+
+section > button {
+
+  margin-top: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #71418a,
+      #32163d
+    );
+
+  color: #ffe6a7;
+}
+
+
+/* =========================
+   ADAPTACIÓN A MÓVIL
+========================= */
+
+@media (max-width: 600px) {
+
+  main {
+    width: 95%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  section div {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================
+   BARRA DE PROGRESO
+========================= */
+
+.barra {
+  width: 100%;
+  height: 12px;
+
+  margin: 15px auto 20px;
+
+  background-color: #1b1022;
+
+  border: 1px solid #d6ae57;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.barra-progreso {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #704084,
+    #d6ae57,
+    #ffd978
+  );
+
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+}

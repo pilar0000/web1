@@ -1,0 +1,150 @@
+
+/*estilo general*/
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+  text-align: center;
+
+  color: white;
+
+  background:
+    radial-gradient(circle at top, #7c2d12 0, transparent 30%),
+    linear-gradient(135deg, #111827, #1f2937, #0f172a);
+}
+
+/*contenedor principal*/
+main {
+  max-width: 700px;
+
+  margin: 60px auto;
+
+  padding: 40px 25px;
+}
+
+/*tarjeta*/
+section {
+  padding: 35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #3f0d12,
+      #7f1d1d
+    );
+
+  border: 4px solid #facc15;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 20px rgba(250, 204, 21, 0.6),
+    0 0 50px rgba(239, 68, 68, 0.35);
+}
+
+/*titulo*/
+h1 {
+  margin-top: 0;
+
+  font-size: 44px;
+
+  color: #facc15;
+
+  text-shadow:
+    2px 2px 0 #991b1b,
+    0 0 15px #fde047;
+
+  animation: luces 1.5s infinite alternate;
+}
+
+/*animacion de luces*/
+@keyframes luces {
+
+  from {
+    text-shadow:
+      2px 2px 0 #991b1b,
+      0 0 8px #facc15;
+  }
+
+  to {
+    text-shadow:
+      2px 2px 0 #991b1b,
+      0 0 20px #fde047,
+      0 0 35px #f59e0b;
+  }
+
+}
+
+/*contador*/
+h2 {
+  font-size: 38px;
+
+  margin: 25px 0 10px;
+
+  color: #ffffff;
+}
+
+/*mensaje*/
+p {
+  font-size: 24px;
+
+  font-weight: bold;
+
+  color: #fde68a;
+
+  margin-bottom: 30px;
+}
+
+/*botones*/
+button {
+  margin: 10px;
+
+  padding: 14px 24px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  border: 2px solid #facc15;
+  border-radius: 14px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #991b1b
+    );
+
+  cursor: pointer;
+
+  transition: 0.2s;
+
+  box-shadow:
+    0 5px 0 #450a0a;
+}
+
+/*efecto al pasar el raton*/
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+
+  background:
+    linear-gradient(
+      135deg,
+      #ef4444,
+      #b91c1c
+    );
+
+  box-shadow:
+    0 8px 0 #450a0a,
+    0 0 15px rgba(250, 204, 21, 0.6);
+}
+
+/*efecto al pulsar*/
+button:active {
+  transform: translateY(2px);
+
+  box-shadow:
+    0 2px 0 #450a0a;
+}
